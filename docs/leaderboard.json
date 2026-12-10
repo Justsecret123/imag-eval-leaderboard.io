@@ -67,17 +67,6 @@
   },
   {
     "rank": "7",
-    "model": "Stable Cascade",
-    "counting": "0.13",
-    "spatial": "<0.01",
-    "size": "0.20",
-    "emotion": "0.10",
-    "color": "0.36",
-    "cohesiveness": "0.35",
-    "wer": "4.31"
-  },
-  {
-    "rank": "8",
     "model": "Stable Diffusion XL",
     "counting": "0.17",
     "spatial": "0.34",
@@ -86,5 +75,16 @@
     "color": "0.16",
     "cohesiveness": "0.26",
     "wer": "5.55"
+  },
+  {
+    "rank": "8",
+    "model": "Stable Cascade",
+    "counting": "0.13",
+    "spatial": "<0.01",
+    "size": "0.20",
+    "emotion": "0.10",
+    "color": "0.36",
+    "cohesiveness": "0.35",
+    "wer": "4.31"
   }
 ]
