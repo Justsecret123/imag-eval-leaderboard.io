@@ -139,3 +139,19 @@ footer{
     padding:30px;
     color:#64748b;
 }
+
+/* Sortable leaderboard columns */
+
+th[data-sort] {
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.2s ease;
+}
+
+th[data-sort]:hover {
+  color: #2563eb;
+}
+
+th[data-sort]::after {
+  opacity: 0.5;
+}

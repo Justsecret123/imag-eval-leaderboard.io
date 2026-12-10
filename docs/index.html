@@ -117,17 +117,18 @@
             <table>
 
                 <thead>
-                    <tr>
-                        <th>Rank</th>
-                        <th>Model</th>
-                        <th>Counting</th>
-                        <th>Spatial</th>
-                        <th>Size</th>
-                        <th>Emotion</th>
-                        <th>Color</th>
-                        <th>Cohesiveness</th>
-                        <th>Text (WER ↓)</th>
-                    </tr>
+                <tr>
+                    <th>Rank</th>
+                    <th data-sort="overall">Overall ⭐</th>
+                    <th data-sort="model">Model ↕</th>
+                    <th data-sort="counting">Counting ↕</th>
+                    <th data-sort="spatial">Spatial ↕</th>
+                    <th data-sort="size">Size ↕</th>
+                    <th data-sort="emotion">Emotion ↕</th>
+                    <th data-sort="color">Color ↕</th>
+                    <th data-sort="cohesiveness">Cohesiveness ↕</th>
+                    <th data-sort="wer">Text (WER ↓) ↕</th>
+                </tr>
                 </thead>
 
                 <tbody id="leaderboard-body"></tbody>
@@ -204,41 +205,170 @@
 
 </footer>
 
-<script>
+    <script>
 
-fetch("leaderboard.json")
+    let leaderboardData = [];
+
+    let currentSort = {
+    column: "overall",
+    ascending: false
+    };
+
+    function parseValue(value) {
+
+    if (typeof value === "string" && value.includes("<0.01")) {
+        return 0.005;
+    }
+
+    const num = parseFloat(value);
+
+    return isNaN(num) ? value : num;
+    }
+
+    function computeOverall(row) {
+
+    const counting = parseFloat(row.counting);
+    const spatial = parseValue(row.spatial);
+    const size = parseFloat(row.size);
+    const emotion = parseFloat(row.emotion);
+    const color = parseFloat(row.color);
+    const cohesiveness = parseFloat(row.cohesiveness);
+
+    return (
+        counting +
+        spatial +
+        size +
+        emotion +
+        color +
+        cohesiveness
+    ) / 6;
+    }
+
+    function renderTable(data) {
+
+    const body = document.getElementById("leaderboard-body");
+
+    body.innerHTML = "";
+
+    data.forEach((row) => {
+
+        const tr = document.createElement("tr");
+
+        if (row.rank === "🥇") {
+        tr.classList.add("gold");
+        }
+        else if (row.rank === "🥈") {
+        tr.classList.add("silver");
+        }
+        else if (row.rank === "🥉") {
+        tr.classList.add("bronze");
+        }
+
+        const overall = computeOverall(row);
+
+        tr.innerHTML = `
+        <td>${row.rank}</td>
+        <td><strong>${overall.toFixed(3)}</strong></td>
+        <td><strong>${row.model}</strong></td>
+        <td>${row.counting}</td>
+        <td>${row.spatial}</td>
+        <td>${row.size}</td>
+        <td>${row.emotion}</td>
+        <td>${row.color}</td>
+        <td>${row.cohesiveness}</td>
+        <td>${row.wer}</td>
+        `;
+
+        body.appendChild(tr);
+
+    });
+    }
+
+    function sortTable(column) {
+
+    if (currentSort.column === column) {
+
+        currentSort.ascending =
+        !currentSort.ascending;
+
+    } else {
+
+        currentSort.column = column;
+
+        if (column === "wer") {
+        currentSort.ascending = true;
+        } else {
+        currentSort.ascending = false;
+        }
+
+    }
+
+    leaderboardData.sort((a, b) => {
+
+        let valA;
+        let valB;
+
+        if (column === "overall") {
+
+        valA = computeOverall(a);
+        valB = computeOverall(b);
+
+        } else {
+
+        valA = parseValue(a[column]);
+        valB = parseValue(b[column]);
+
+        }
+
+        if (typeof valA === "string") {
+
+        return currentSort.ascending
+            ? valA.localeCompare(valB)
+            : valB.localeCompare(valA);
+
+        }
+
+        return currentSort.ascending
+        ? valA - valB
+        : valB - valA;
+
+    });
+
+    renderTable(leaderboardData);
+    }
+
+    fetch("leaderboard.json")
     .then(response => response.json())
     .then(data => {
 
-        const body = document.getElementById("leaderboard-body");
+        leaderboardData = data;
 
-        data.forEach((row, index) => {
+        leaderboardData.sort(
+        (a, b) =>
+            computeOverall(b) -
+            computeOverall(a)
+        );
 
-            const tr = document.createElement("tr");
+        renderTable(leaderboardData);
 
-            if (index === 0) tr.classList.add("gold");
-            else if (index === 1) tr.classList.add("silver");
-            else if (index === 2) tr.classList.add("bronze");
+        document
+        .querySelectorAll("th[data-sort]")
+        .forEach(header => {
 
-            tr.innerHTML = `
-                <td>${row.rank}</td>
-                <td><strong>${row.model}</strong></td>
-                <td>${row.counting}</td>
-                <td>${row.spatial}</td>
-                <td>${row.size}</td>
-                <td>${row.emotion}</td>
-                <td>${row.color}</td>
-                <td>${row.cohesiveness}</td>
-                <td>${row.wer}</td>
-            `;
-
-            body.appendChild(tr);
+            header.addEventListener(
+            "click",
+            () => {
+                sortTable(
+                header.dataset.sort
+                );
+            }
+            );
 
         });
 
     });
 
-</script>
+    </script>
 
 </body>
 </html>
