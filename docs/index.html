@@ -4,371 +4,355 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>IMAG-EVAL Leaderboard</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
-          rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<section class="hero">
+<header class="hero">
+    <div class="hero-inner">
+        <div class="hero-top-pill">✨ EMNLP 2026 Official Benchmark</div>
+        <h1>IMAG-EVAL</h1>
+        <p class="hero-subtitle">
+            Interpretable Text-to-Image Instruction Following Evaluation
+        </p>
 
-    <h1>IMAG-EVAL</h1>
+        <div class="hero-badges">
+            <span class="badge">🏆 EMNLP 2026</span>
+            <span class="badge">📊 1,140 Prompts</span>
+            <span class="badge">🔬 8,842 Rules</span>
+            <span class="badge">🎯 7 Fine-Grained Skills</span>
+        </div>
 
-    <p>
-        Interpretable Text-to-Image Instruction Following Evaluation
-    </p>
-
-    <div class="hero-badges">
-        <span class="badge">🏆 EMNLP 2026</span>
-        <span class="badge">📊 1,140 Prompts</span>
-        <span class="badge">🔬 8,842 Rules</span>
+        <div class="hero-buttons">
+            <a class="btn btn-primary" href="https://github.com/Justsecret123/Imag-Eval" target="_blank" rel="noopener">
+                <span>💻</span> GitHub
+            </a>
+            <a class="btn btn-secondary" href="https://huggingface.co/datasets/JustSecret/Imag-Eval" target="_blank" rel="noopener">
+                <span>🤗</span> Dataset
+            </a>
+            <a class="btn btn-secondary" href="https://arxiv.org/pdf/2608.29210" target="_blank" rel="noopener">
+                <span>📄</span> Paper
+            </a>
+        </div>
     </div>
+</header>
 
-    <div class="hero-buttons">
-
-        <a class="btn btn-primary"
-           href="https://github.com/Justsecret123/Imag-Eval"
-           target="_blank">
-            💻 GitHub
-        </a>
-
-        <a class="btn btn-secondary"
-           href="https://huggingface.co/datasets/JustSecret/Imag-Eval"
-           target="_blank">
-            🤗 Dataset
-        </a>
-
-        <a class="btn btn-secondary"
-           href="https://arxiv.org/pdf/2608.29210"
-           target="_blank">
-            📄 Paper
-        </a>
-
-    </div>
-
-</section>
-
-<div class="container">
+<main class="container">
 
     <!-- Evaluation Settings -->
-
-    <div class="card">
-
-        <h2>⚙️ Evaluation Settings</h2>
+    <section class="card">
+        <div class="card-header">
+            <h2>⚙️ Evaluation Protocol</h2>
+            <span class="section-tag">Standardized Setup</span>
+        </div>
 
         <div class="settings">
-
             <div class="setting">
-                <strong>Benchmark</strong>
-                All Skills
+                <span class="setting-label">Benchmark</span>
+                <span class="setting-value">All Skills</span>
             </div>
-
             <div class="setting">
-                <strong>Skills</strong>
-                Counting + Spatial + Size + Color + Emotion + Text + Cohesiveness
+                <span class="setting-label">Resolution</span>
+                <span class="setting-value">1024 × 1024</span>
             </div>
-
             <div class="setting">
-                <strong>Resolution</strong>
-                1024 × 1024
+                <span class="setting-label">Annotation Type</span>
+                <span class="setting-value">Manual Verification</span>
             </div>
-
             <div class="setting">
-                <strong>Annotation Type</strong>
-                Manual
+                <span class="setting-label">Random Seed</span>
+                <span class="setting-value">42</span>
             </div>
-
-            <div class="setting">
-                <strong>Seed</strong>
-                42
+            <div class="setting setting-wide">
+                <span class="setting-label">Evaluated Dimensions</span>
+                <span class="setting-value">Counting + Spatial + Size + Color + Emotion + Text + Cohesiveness</span>
             </div>
-
-            <div class="setting">
-                <strong>Inference Settings</strong>
-                Default values reported in the corresponding model documentation
+            <div class="setting setting-wide">
+                <span class="setting-label">Inference Settings</span>
+                <span class="setting-value">Default parameters reported in each model's official documentation</span>
             </div>
-
         </div>
-
-    </div>
+    </section>
 
     <!-- Leaderboard -->
-
-    <div class="card" id="leaderboard">
-
-        <h2>🏆 Leaderboard</h2>
-
-        <p style="margin-bottom:20px;color:#64748b;">
-            Results reported on the IMAG-EVAL benchmark using the
-            <strong>All Skills</strong> setting
-            (Counting + Spatial + Size + Color + Emotion + Text + Cohesiveness).
-        </p>
-
-        <div class="table-container">
-
-            <table>
-
-                <thead>
-                <tr>
-                    <th>Rank</th>
-                    <th data-sort="overall">Overall ⭐</th>
-                    <th data-sort="model">Model ↕</th>
-                    <th data-sort="counting">Counting ↕</th>
-                    <th data-sort="spatial">Spatial ↕</th>
-                    <th data-sort="size">Size ↕</th>
-                    <th data-sort="emotion">Emotion ↕</th>
-                    <th data-sort="color">Color ↕</th>
-                    <th data-sort="cohesiveness">Cohesiveness ↕</th>
-                    <th data-sort="wer">Text (WER ↓) ↕</th>
-                </tr>
-                </thead>
-
-                <tbody id="leaderboard-body"></tbody>
-
-            </table>
-
+    <section class="card" id="leaderboard">
+        <div class="leaderboard-header">
+            <div>
+                <h2>🏆 Model Leaderboard</h2>
+                <p class="card-desc">
+                    Overall score averages the 6 accuracy-based skills (higher is better). Text rendering is measured via Word Error Rate (WER, lower is better).
+                </p>
+            </div>
         </div>
 
-    </div>
+        <!-- Controls Bar -->
+        <div class="controls-bar">
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="model-search" placeholder="Filter models by name..." aria-label="Filter models">
+            </div>
+        </div>
 
-    <!-- Skills -->
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th class="sticky-col rank-col">Rank</th>
+                        <th class="sticky-col model-col" data-sort="model">Model <span class="sort-icon">↕</span></th>
+                        <th data-sort="overall" class="sorted-desc">Overall ⭐ <span class="sort-icon">↓</span></th>
+                        <th data-sort="counting">Counting <span class="sort-icon">↕</span></th>
+                        <th data-sort="spatial">Spatial <span class="sort-icon">↕</span></th>
+                        <th data-sort="size">Size <span class="sort-icon">↕</span></th>
+                        <th data-sort="emotion">Emotion <span class="sort-icon">↕</span></th>
+                        <th data-sort="color">Color <span class="sort-icon">↕</span></th>
+                        <th data-sort="cohesiveness">Cohesiveness <span class="sort-icon">↕</span></th>
+                        <th data-sort="wer">Text (WER ↓) <span class="sort-icon">↕</span></th>
+                    </tr>
+                </thead>
+                <tbody id="leaderboard-body"></tbody>
+            </table>
+        </div>
+        <div class="table-footer-note">
+            <span>💡 Tip: Click any column header to sort. Swipe horizontally on mobile to view all metrics.</span>
+            <span id="model-count"></span>
+        </div>
+    </section>
 
-    <div class="card">
-
-        <h2>📊 Evaluated Skills</h2>
+    <!-- Evaluated Skills -->
+    <section class="card">
+        <div class="card-header">
+            <h2>📊 Evaluated Skills</h2>
+            <span class="section-tag">7 Core Capabilities</span>
+        </div>
 
         <div class="skills-grid">
-
-            <div class="skill">🔢 Counting</div>
-            <div class="skill">📍 Spatial Relations</div>
-            <div class="skill">📏 Size Relations</div>
-            <div class="skill">🎨 Color Attribution</div>
-            <div class="skill">😊 Emotion Attribution</div>
-            <div class="skill">🔤 Text Rendering</div>
-            <div class="skill">🧩 Cohesiveness</div>
-
+            <div class="skill">
+                <div class="skill-top">
+                    <span class="skill-icon">🔢</span>
+                    <strong>Counting</strong>
+                </div>
+                <p>Exact object cardinality across single and multi-instance prompts.</p>
+            </div>
+            <div class="skill">
+                <div class="skill-top">
+                    <span class="skill-icon">📍</span>
+                    <strong>Spatial Relations</strong>
+                </div>
+                <p>Relative positioning (left, right, above, below, inside) between grounded entities.</p>
+            </div>
+            <div class="skill">
+                <div class="skill-top">
+                    <span class="skill-icon">📏</span>
+                    <strong>Size Relations</strong>
+                </div>
+                <p>Comparative scale and proportional constraints across distinct objects.</p>
+            </div>
+            <div class="skill">
+                <div class="skill-top">
+                    <span class="skill-icon">🎨</span>
+                    <strong>Color Attribution</strong>
+                </div>
+                <p>Accurate binding of specific color attributes without cross-object leakage.</p>
+            </div>
+            <div class="skill">
+                <div class="skill-top">
+                    <span class="skill-icon">😊</span>
+                    <strong>Emotion Attribution</strong>
+                </div>
+                <p>Fine-grained facial expressions and affective states on specified subjects.</p>
+            </div>
+            <div class="skill">
+                <div class="skill-top">
+                    <span class="skill-icon">🔤</span>
+                    <strong>Text Rendering</strong>
+                </div>
+                <p>Visual legibility and spelling fidelity evaluated via Word Error Rate (WER).</p>
+            </div>
+            <div class="skill">
+                <div class="skill-top">
+                    <span class="skill-icon">🧩</span>
+                    <strong>Cohesiveness</strong>
+                </div>
+                <p>Global scene plausibility, structural integrity, and compositional harmony.</p>
+            </div>
         </div>
-
-    </div>
+    </section>
 
     <!-- Benchmark Description -->
-
-    <div class="card">
-
-        <h2>📖 About IMAG-EVAL</h2>
-
-        <p>
-            IMAG-EVAL is a controlled benchmark designed to evaluate instruction-following
-            capabilities in Text-to-Image generation models. Unlike existing benchmarks that
-            primarily vary prompt length, IMAG-EVAL independently manipulates the number of
-            grounded instances and compositional constraints, enabling fine-grained analysis
-            of multimodal instruction following.
+    <section class="card">
+        <div class="card-header">
+            <h2>📖 About IMAG-EVAL</h2>
+        </div>
+        <p class="about-text">
+            IMAG-EVAL is a controlled benchmark designed to evaluate instruction-following capabilities in Text-to-Image generation models. Unlike existing benchmarks that primarily vary prompt length, IMAG-EVAL independently manipulates the number of grounded instances and compositional constraints, enabling fine-grained, interpretable diagnosis of multimodal instruction following.
         </p>
+    </section>
 
-    </div>
-
-</div>
+</main>
 
 <footer>
-
-    <p>
-        IMAG-EVAL • EMNLP 2026
-    </p>
-
-    <p style="margin-top:10px;">
-
-        <a href="https://github.com/Justsecret123/Imag-Eval" target="_blank">
-            GitHub
-        </a>
-
-        •
-
-        <a href="https://huggingface.co/datasets/JustSecret/Imag-Eval" target="_blank">
-            Dataset
-        </a>
-
-        •
-
-        <a href="https://aclanthology.org/2026.emnlp-main.1283/" target="_blank">
-            Paper
-        </a>
-
-    </p>
-
+    <p class="footer-title">IMAG-EVAL • EMNLP 2026</p>
+    <div class="footer-links">
+        <a href="https://github.com/Justsecret123/Imag-Eval" target="_blank" rel="noopener">GitHub</a>
+        <span>•</span>
+        <a href="https://huggingface.co/datasets/JustSecret/Imag-Eval" target="_blank" rel="noopener">Dataset</a>
+        <span>•</span>
+        <a href="https://aclanthology.org/2026.emnlp-main.1283/" target="_blank" rel="noopener">Paper</a>
+    </div>
 </footer>
 
-    <script>
-
+<script>
     let leaderboardData = [];
-
+    let searchQuery = "";
     let currentSort = {
-    column: "overall",
-    ascending: false
+        column: "overall",
+        ascending: false
     };
 
     function parseValue(value) {
-
-    if (typeof value === "string" && value.includes("<0.01")) {
-        return 0.005;
-    }
-
-    const num = parseFloat(value);
-
-    return isNaN(num) ? value : num;
+        if (typeof value === "string" && value.includes("<0.01")) {
+            return 0.005;
+        }
+        const num = parseFloat(value);
+        return isNaN(num) ? value : num;
     }
 
     function computeOverall(row) {
-
-    const counting = parseFloat(row.counting);
-    const spatial = parseValue(row.spatial);
-    const size = parseFloat(row.size);
-    const emotion = parseFloat(row.emotion);
-    const color = parseFloat(row.color);
-    const cohesiveness = parseFloat(row.cohesiveness);
-
-    return (
-        counting +
-        spatial +
-        size +
-        emotion +
-        color +
-        cohesiveness
-    ) / 6;
+        const keys = ["counting", "spatial", "size", "emotion", "color", "cohesiveness"];
+        const sum = keys.reduce((acc, k) => acc + parseValue(row[k]), 0);
+        return sum / keys.length;
     }
 
-    function renderTable(data) {
-
-    const body = document.getElementById("leaderboard-body");
-
-    body.innerHTML = "";
-
-    data.forEach((row) => {
-
-        const tr = document.createElement("tr");
-
-        if (row.rank === "🥇") {
-        tr.classList.add("gold");
-        }
-        else if (row.rank === "🥈") {
-        tr.classList.add("silver");
-        }
-        else if (row.rank === "🥉") {
-        tr.classList.add("bronze");
-        }
-
-        const overall = computeOverall(row);
-
-        tr.innerHTML = `
-        <td>${row.rank}</td>
-        <td><strong>${overall.toFixed(3)}</strong></td>
-        <td><strong>${row.model}</strong></td>
-        <td>${row.counting}</td>
-        <td>${row.spatial}</td>
-        <td>${row.size}</td>
-        <td>${row.emotion}</td>
-        <td>${row.color}</td>
-        <td>${row.cohesiveness}</td>
-        <td>${row.wer}</td>
+    function formatScoreCell(rawVal) {
+        const num = parseValue(rawVal);
+        if (typeof num !== "number" || isNaN(num)) return rawVal;
+        const pct = Math.min(Math.max(num * 100, 0), 100).toFixed(1);
+        return `
+            <div class="score-cell">
+                <span class="mono-num">${rawVal}</span>
+                <div class="mini-bar"><div class="mini-bar-fill" style="width:${pct}%"></div></div>
+            </div>
         `;
-
-        body.appendChild(tr);
-
-    });
     }
 
-    function sortTable(column) {
+    function renderTable() {
+        const body = document.getElementById("leaderboard-body");
+        body.innerHTML = "";
 
-    if (currentSort.column === column) {
-
-        currentSort.ascending =
-        !currentSort.ascending;
-
-    } else {
-
-        currentSort.column = column;
-
-        if (column === "wer") {
-        currentSort.ascending = true;
-        } else {
-        currentSort.ascending = false;
-        }
-
-    }
-
-    leaderboardData.sort((a, b) => {
-
-        let valA;
-        let valB;
-
-        if (column === "overall") {
-
-        valA = computeOverall(a);
-        valB = computeOverall(b);
-
-        } else {
-
-        valA = parseValue(a[column]);
-        valB = parseValue(b[column]);
-
-        }
-
-        if (typeof valA === "string") {
-
-        return currentSort.ascending
-            ? valA.localeCompare(valB)
-            : valB.localeCompare(valA);
-
-        }
-
-        return currentSort.ascending
-        ? valA - valB
-        : valB - valA;
-
-    });
-
-    renderTable(leaderboardData);
-    }
-
-    fetch("leaderboard.json")
-    .then(response => response.json())
-    .then(data => {
-
-        leaderboardData = data;
-
-        leaderboardData.sort(
-        (a, b) =>
-            computeOverall(b) -
-            computeOverall(a)
+        const filtered = leaderboardData.filter(row =>
+            row.model.toLowerCase().includes(searchQuery.toLowerCase())
         );
 
-        renderTable(leaderboardData);
+        filtered.forEach((row, index) => {
+            const tr = document.createElement("tr");
+            const overall = computeOverall(row);
 
-        document
-        .querySelectorAll("th[data-sort]")
-        .forEach(header => {
-
-            header.addEventListener(
-            "click",
-            () => {
-                sortTable(
-                header.dataset.sort
-                );
+            let rankBadge = `<span class="rank-num">${index + 1}</span>`;
+            if (index === 0) {
+                tr.classList.add("gold");
+                rankBadge = `<span class="medal">🥇</span>`;
+            } else if (index === 1) {
+                tr.classList.add("silver");
+                rankBadge = `<span class="medal">🥈</span>`;
+            } else if (index === 2) {
+                tr.classList.add("bronze");
+                rankBadge = `<span class="medal">🥉</span>`;
             }
-            );
 
+            tr.innerHTML = `
+                <td class="sticky-col rank-col">${rankBadge}</td>
+                <td class="sticky-col model-col"><strong>${row.model}</strong></td>
+                <td><span class="overall-pill">${overall.toFixed(3)}</span></td>
+                <td>${formatScoreCell(row.counting)}</td>
+                <td>${formatScoreCell(row.spatial)}</td>
+                <td>${formatScoreCell(row.size)}</td>
+                <td>${formatScoreCell(row.emotion)}</td>
+                <td>${formatScoreCell(row.color)}</td>
+                <td>${formatScoreCell(row.cohesiveness)}</td>
+                <td><span class="mono-num wer-val">${row.wer}</span></td>
+            `;
+            body.appendChild(tr);
         });
 
+        document.getElementById("model-count").textContent =
+            `Showing ${filtered.length} of ${leaderboardData.length} models`;
+    }
+
+    function updateHeaderIndicators() {
+        document.querySelectorAll("th[data-sort]").forEach(th => {
+            th.classList.remove("sorted-asc", "sorted-desc");
+            const icon = th.querySelector(".sort-icon");
+            if (th.dataset.sort === currentSort.column) {
+                th.classList.add(currentSort.ascending ? "sorted-asc" : "sorted-desc");
+                if (icon) icon.textContent = currentSort.ascending ? "↑" : "↓";
+            } else {
+                if (icon) icon.textContent = "↕";
+            }
+        });
+    }
+
+    function sortTable(column, forceAscending = null) {
+        if (forceAscending !== null) {
+            currentSort.column = column;
+            currentSort.ascending = forceAscending;
+        } else if (currentSort.column === column) {
+            currentSort.ascending = !currentSort.ascending;
+        } else {
+            currentSort.column = column;
+            currentSort.ascending = (column === "wer" || column === "model");
+        }
+
+        leaderboardData.sort((a, b) => {
+            let valA = column === "overall" ? computeOverall(a) : parseValue(a[column]);
+            let valB = column === "overall" ? computeOverall(b) : parseValue(b[column]);
+
+            if (typeof valA === "string" && typeof valB === "string") {
+                return currentSort.ascending
+                    ? valA.localeCompare(valB)
+                    : valB.localeCompare(valA);
+            }
+            return currentSort.ascending ? valA - valB : valB - valA;
+        });
+
+        updateHeaderIndicators();
+        renderTable();
+    }
+
+    document.querySelectorAll("th[data-sort]").forEach(header => {
+        header.addEventListener("click", () => {
+            sortTable(header.dataset.sort);
+        });
     });
 
-    </script>
+    document.getElementById("model-search").addEventListener("input", (e) => {
+        searchQuery = e.target.value;
+        renderTable();
+    });
+
+    fetch("leaderboard.json")
+        .then(res => {
+            if (!res.ok) throw new Error("Failed to load JSON");
+            return res.json();
+        })
+        .then(data => {
+            leaderboardData = data;
+            sortTable("overall", false);
+        })
+        .catch(() => {
+            leaderboardData = [
+                { model: "Model A (Preview)", counting: "0.847", spatial: "0.849", size: "0.844", emotion: "0.770", color: "0.882", cohesiveness: "0.842", wer: "0.142" },
+                { model: "Model B (Preview)", counting: "0.892", spatial: "0.789", size: "0.780", emotion: "0.734", color: "0.798", cohesiveness: "0.788", wer: "0.297" },
+                { model: "Model C (Preview)", counting: "0.788", spatial: "0.761", size: "0.780", emotion: "0.788", color: "0.789", cohesiveness: "0.784", wer: "0.187" }
+            ];
+            sortTable("overall", false);
+        });
+</script>
 
 </body>
 </html>
